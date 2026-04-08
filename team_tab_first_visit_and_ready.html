@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peralta — Team tab (First visit & Ready to staff)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+        .state-card { background:#0a0a0a; }
+        .panel { background:#111111; border:1px solid #1f1f1f; }
+        .hairline { border-color:#1f1f1f; }
+        .dashed { border:1px dashed #2a2a2a; }
+        .chip { border:1px solid #2a2a2a; background:#141414; }
+        .tab-active { color:#fff; }
+        .tab-active::after {
+            content:""; display:block; height:2px; background:#fff; margin-top:10px; border-radius:2px;
+        }
+        .dot-amber { background:#f5a524; box-shadow:0 0 0 3px rgba(245,165,36,0.15); }
+        .dot-green { background:#22c55e; box-shadow:0 0 0 3px rgba(34,197,94,0.15); }
+        .dot-muted { background:#3f3f46; }
+        .check-green { background:#14532d; color:#4ade80; }
+        .check-empty { background:transparent; border:1.5px solid #3f3f46; color:transparent; }
+        .check-blocked { background:#3f0d0d; color:#f87171; border:1.5px solid #5a1313; }
+        .skeleton { background:linear-gradient(90deg,#1f1f1f,#2a2a2a,#1f1f1f); border-radius:4px; height:10px; }
+        .avatar { border-radius:9999px; display:inline-flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; }
+    </style>
+</head>
+<body class="bg-black text-neutral-200 p-10">
+
+<!-- =============================================================
+     STATE A — FIRST VISIT
+     ============================================================= -->
+<section class="state-card rounded-2xl border border-neutral-800 max-w-[1280px] mx-auto mb-16 overflow-hidden">
+
+    <!-- State toggle -->
+    <div class="flex items-center gap-3 px-8 pt-8 pb-6">
+        <span class="text-xs uppercase tracking-wider text-neutral-500">State</span>
+        <button class="chip px-4 py-2 rounded-lg text-sm text-white">A — First visit</button>
+        <button class="chip px-4 py-2 rounded-lg text-sm text-neutral-500">B — Ready to staff</button>
+    </div>
+
+    <div class="grid grid-cols-12 gap-0 border-t hairline">
+
+        <!-- ============ LEFT / MAIN ============ -->
+        <div class="col-span-8 p-8 border-r hairline">
+
+            <!-- Title row -->
+            <div class="flex items-start justify-between mb-6">
+                <h1 class="text-3xl font-semibold text-white tracking-tight">Agribusiness Ghana 2026</h1>
+                <div class="flex gap-2">
+                    <button class="chip px-4 py-2 rounded-lg text-sm text-white">Complete mission</button>
+                    <button class="chip px-4 py-2 rounded-lg text-sm text-white">Share</button>
+                </div>
+            </div>
+
+            <!-- Metadata -->
+            <div class="space-y-3 mb-8 text-sm">
+                <div class="flex items-center gap-6">
+                    <span class="text-neutral-500 w-16">Stage</span>
+                    <span class="inline-flex items-center gap-2 bg-amber-500/10 text-amber-300 border border-amber-500/20 px-3 py-1 rounded-full text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full dot-amber"></span> Proposal
+                    </span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <span class="text-neutral-500 w-16">Service</span>
+                    <span class="inline-flex items-center gap-2 text-neutral-300">
+                        <span class="w-3 h-3 rounded-sm bg-amber-100/80"></span>
+                        Strategy — 3-statement projection model
+                    </span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <span class="text-neutral-500 w-16">Team</span>
+                    <div class="flex items-center gap-2">
+                        <div class="flex -space-x-2">
+                            <span class="avatar w-6 h-6 bg-blue-200 text-blue-900 ring-2 ring-[#0a0a0a]">KA</span>
+                            <span class="avatar w-6 h-6 bg-neutral-700 text-neutral-400 ring-2 ring-[#0a0a0a]">?</span>
+                            <span class="avatar w-6 h-6 bg-neutral-700 text-neutral-400 ring-2 ring-[#0a0a0a]">?</span>
+                        </div>
+                        <span class="text-neutral-500 text-sm ml-2">Assigning manager…</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex items-center gap-8 border-b hairline mb-8 text-sm">
+                <span class="pb-3 text-neutral-500">Overview</span>
+                <span class="pb-3 tab-active">Team</span>
+                <span class="pb-3 text-neutral-500">Documents</span>
+                <span class="pb-3 text-neutral-500">Billing</span>
+                <span class="pb-3 text-neutral-500">Feedback</span>
+                <span class="pb-3 text-neutral-500">Activities</span>
+            </div>
+
+            <!-- Impact Manager -->
+            <div class="mb-8">
+                <div class="text-xs uppercase tracking-wider text-neutral-500 mb-3">Impact manager</div>
+                <div class="dashed rounded-xl p-5 flex items-center justify-between">
+                    <div class="flex items-center gap-4 flex-1">
+                        <div class="w-10 h-10 rounded-full bg-neutral-800"></div>
+                        <div class="flex-1 space-y-2 max-w-sm">
+                            <div class="skeleton" style="width:70%"></div>
+                            <div class="skeleton" style="width:45%"></div>
+                        </div>
+                    </div>
+                    <div class="text-right text-sm text-neutral-500 italic leading-tight">
+                        Finding your<br>impact manager…
+                    </div>
+                </div>
+            </div>
+
+            <!-- Execution Team -->
+            <div>
+                <div class="text-xs uppercase tracking-wider text-neutral-500 mb-3">Execution team</div>
+                <div class="dashed rounded-xl p-12 flex flex-col items-center justify-center text-center">
+                    <div class="w-11 h-11 rounded-full border border-neutral-700 flex items-center justify-center mb-4">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="text-neutral-500">
+                            <circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/>
+                            <path d="M3 19c0-3 3-5 6-5s6 2 6 5"/><path d="M15 19c0-2 2-3.5 4-3.5"/>
+                        </svg>
+                    </div>
+                    <div class="text-white text-[15px] font-medium mb-1.5">Staffing not yet available</div>
+                    <div class="text-neutral-500 text-sm max-w-xs">Complete the steps on the right to unlock staffing for this mission.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ RIGHT / PERALTA AI PANEL ============ -->
+        <div class="col-span-4 p-6 flex flex-col">
+            <div class="flex items-center gap-2 mb-4">
+                <span class="w-2 h-2 rounded-full dot-amber"></span>
+                <span class="text-sm text-white">Peralta AI</span>
+            </div>
+
+            <div class="panel rounded-lg p-4 text-xs text-neutral-400 leading-relaxed mb-6">
+                Before staffing can begin, <span class="text-white">4 dependencies</span> need to be in place — in order. No manager assignment is happening now.
+            </div>
+
+            <div class="text-[11px] uppercase tracking-wider text-neutral-500 mb-3">Dependency chain</div>
+
+            <!-- Step 1 -->
+            <div class="panel rounded-lg p-4 mb-3">
+                <div class="text-[11px] uppercase tracking-wider text-neutral-500 mb-3">Step 1 — Unlock manager</div>
+                <div class="space-y-4">
+                    <div class="flex gap-3">
+                        <div class="check-green w-5 h-5 rounded-full flex items-center justify-center text-[11px] shrink-0 mt-0.5">✓</div>
+                        <div class="flex-1">
+                            <div class="text-sm text-white">Lead submitted</div>
+                            <div class="text-xs text-neutral-500">Mission created and in pipeline</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="check-empty w-5 h-5 rounded-full shrink-0 mt-0.5"></div>
+                        <div class="flex-1">
+                            <div class="text-sm text-white">Impact manager assigned</div>
+                            <div class="text-xs text-neutral-500">In progress — usually instant</div>
+                            <div class="text-xs text-neutral-600 mt-0.5">Staffing is locked until this resolves</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="panel rounded-lg p-4 mb-3">
+                <div class="text-[11px] uppercase tracking-wider text-neutral-500 mb-3">Step 2 — Unlock staffing</div>
+                <div class="space-y-4">
+                    <div class="flex gap-3">
+                        <div class="check-empty w-5 h-5 rounded-full shrink-0 mt-0.5"></div>
+                        <div class="flex-1">
+                            <div class="text-sm text-white">Scope finalised</div>
+                            <div class="text-xs text-neutral-500">Roles are generated from scope</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="check-empty w-5 h-5 rounded-full shrink-0 mt-0.5"></div>
+                        <div class="flex-1">
+                            <div class="text-sm text-white">Mission dates set</div>
+                            <div class="text-xs text-neutral-500">Start and end dates required</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="panel rounded-lg p-4 mb-4 border-red-900/40" style="border-color:#3f0d0d33;">
+                <div class="text-[11px] uppercase tracking-wider text-neutral-500 mb-3">Step 3 — Unlock role publishing</div>
+                <div class="space-y-4">
+                    <div class="flex gap-3">
+                        <div class="check-blocked w-5 h-5 rounded-full flex items-center justify-center text-[11px] shrink-0 mt-0.5">−</div>
+                        <div class="flex-1">
+                            <div class="text-sm text-white">Client payment on file</div>
+                            <div class="text-xs text-neutral-500">Required before team payment can be configured</div>
+                            <div class="text-xs text-red-400 mt-0.5">Blocked — set up in Billing tab</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="check-blocked w-5 h-5 rounded-full flex items-center justify-center text-[11px] shrink-0 mt-0.5">−</div>
+                        <div class="flex-1">
+                            <div class="text-sm text-white">Team payment configured</div>
+                            <div class="text-xs text-neutral-500">Links to client payment via platform</div>
+                            <div class="text-xs text-red-400 mt-0.5">Blocked until client payment is on file</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ask Peralta AI -->
+            <div class="mt-auto">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="w-2 h-2 rounded-full border border-neutral-600"></span>
+                    <span class="text-xs text-neutral-500">Agribusiness Ghana 2026</span>
+                </div>
+                <div class="panel rounded-lg px-4 py-3 text-sm text-neutral-500">
+                    Ask Peralta AI anything…
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status bar -->
+    <div class="border-t hairline px-8 py-4 text-xs text-neutral-500 leading-relaxed">
+        <span class="text-neutral-400">State A — First visit.</span>
+        Manager assignment in progress. Staffing locked. Dependency chain in right panel shows what's resolved and what's still blocked — step 3 is fully red because client payment hasn't been set up yet.
+    </div>
+</section>
+
+
+<!-- =============================================================
+     STATE B — READY TO STAFF
+     ============================================================= -->
+<section class="state-card rounded-2xl border border-neutral-800 max-w-[1280px] mx-auto overflow-hidden">
+
+    <!-- State toggle -->
+    <div class="flex items-center gap-3 px-8 pt-8 pb-6">
+        <span class="text-xs uppercase tracking-wider text-neutral-500">State</span>
+        <button class="chip px-4 py-2 rounded-lg text-sm text-neutral-500">A — First visit</button>
+        <button class="chip px-4 py-2 rounded-lg text-sm text-white">B — Ready to staff</button>
+    </div>
+
+    <div class="grid grid-cols-12 gap-0 border-t hairline">
+
+        <!-- ============ LEFT / MAIN ============ -->
+        <div class="col-span-8 p-8 border-r hairline">
+
+            <!-- Title row -->
+            <div class="flex items-start justify-between mb-6">
+                <h1 class="text-3xl font-semibold text-white tracking-tight">Agribusiness Ghana 2026</h1>
+                <div class="flex gap-2">
+                    <button class="chip px-4 py-2 rounded-lg text-sm text-white">Complete mission</button>
+                    <button class="chip px-4 py-2 rounded-lg text-sm text-white">Share</button>
+                </div>
+            </div>
+
+            <!-- Metadata -->
+            <div class="space-y-3 mb-8 text-sm">
+                <div class="flex items-center gap-6">
+                    <span class="text-neutral-500 w-16">Stage</span>
+                    <span class="inline-flex items-center gap-2 bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 px-3 py-1 rounded-full text-xs">
+                        <span class="w-1.5 h-1.5 rounded-full dot-green"></span> Ready to staff
+                    </span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <span class="text-neutral-500 w-16">Service</span>
+                    <span class="inline-flex items-center gap-2 text-neutral-300">
+                        <span class="w-3 h-3 rounded-sm bg-amber-100/80"></span>
+                        Strategy — 3-statement projection model
+                    </span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <span class="text-neutral-500 w-16">Team</span>
+                    <div class="flex items-center gap-2">
+                        <div class="flex -space-x-2">
+                            <span class="avatar w-6 h-6 bg-blue-200 text-blue-900 ring-2 ring-[#0a0a0a]">KA</span>
+                            <span class="avatar w-6 h-6 bg-rose-200 text-rose-900 ring-2 ring-[#0a0a0a]">AO</span>
+                            <span class="avatar w-6 h-6 bg-emerald-200 text-emerald-900 ring-2 ring-[#0a0a0a]">MB</span>
+                        </div>
+                        <span class="text-neutral-400 text-sm ml-2">Kwame Asante +2</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex items-center gap-8 border-b hairline mb-8 text-sm">
+                <span class="pb-3 text-neutral-500">Overview</span>
+                <span class="pb-3 tab-active">Team</span>
+                <span class="pb-3 text-neutral-500">Documents</span>
+                <span class="pb-3 text-neutral-500">Billing</span>
+                <span class="pb-3 text-neutral-500">Feedback</span>
+                <span class="pb-3 text-neutral-500">Activities</span>
+            </div>
+
+            <!-- Impact Manager (filled) -->
+            <div class="mb-8">
+                <div class="text-xs uppercase tracking-wider text-neutral-500 mb-3">Impact manager</div>
+                <div class="panel rounded-xl p-5 flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <span class="avatar w-10 h-10 bg-blue-200 text-blue-900 text-sm">KA</span>
+                        <div>
+                            <div class="text-white text-sm font-medium">Kwame Asante</div>
+                            <div class="text-neutral-500 text-xs">Impact manager · Accra, Ghana</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
+                            <span class="w-1.5 h-1.5 rounded-full dot-green"></span> Assigned
+                        </span>
+                        <button class="chip px-3 py-1.5 rounded-md text-xs text-white">Message</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Execution Team (ready) -->
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <div class="text-xs uppercase tracking-wider text-neutral-500">Execution team</div>
+                    <span class="text-xs text-neutral-500">3 roles needed · 0 filled</span>
+                </div>
+                <div class="panel rounded-xl divide-y divide-neutral-800">
+                    <!-- Role row -->
+                    <div class="flex items-center justify-between p-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-neutral-800 border border-dashed border-neutral-700 flex items-center justify-center text-neutral-500 text-lg">+</div>
+                            <div>
+                                <div class="text-white text-sm font-medium">Financial Modeler — Lead</div>
+                                <div class="text-neutral-500 text-xs">3 weeks · Strategy · Senior</div>
+                            </div>
+                        </div>
+                        <button class="chip px-3 py-1.5 rounded-md text-xs text-white">Publish role</button>
+                    </div>
+                    <div class="flex items-center justify-between p-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-neutral-800 border border-dashed border-neutral-700 flex items-center justify-center text-neutral-500 text-lg">+</div>
+                            <div>
+                                <div class="text-white text-sm font-medium">Market Research Analyst</div>
+                                <div class="text-neutral-500 text-xs">2 weeks · Strategy · Mid</div>
+                            </div>
+                        </div>
+                        <button class="chip px-3 py-1.5 rounded-md text-xs text-white">Publish role</button>
+                    </div>
+                    <div class="flex items-center justify-between p-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-full bg-neutral-800 border border-dashed border-neutral-700 flex items-center justify-center text-neutral-500 text-lg">+</div>
+                            <div>
+                                <div class="text-white text-sm font-medium">Project Coordinator</div>
+                                <div class="text-neutral-500 text-xs">3 weeks · Delivery · Mid</div>
+                            </div>
+                        </div>
+                        <button class="chip px-3 py-1.5 rounded-md text-xs text-white">Publish role</button>
+                    </div>
+                </div>
+
+                <button class="w-full mt-4 bg-white text-black rounded-lg py-3 text-sm font-semibold hover:bg-neutral-200 transition-colors">
+                    Publish all roles & start staffing
+                </button>
+            </div>
+        </div>
+
+        <!-- ============ RIGHT / PERALTA AI PANEL ============ -->
+        <div class="col-span-4 p-6 flex flex-col">
+            <div class="flex items-center gap-2 mb-4">
+                <span class="w-2 h-2 rounded-full dot-green"></span>
+                <span class="text-sm text-white">Peralta AI</span>
+            </div>
+
+            <div class="panel rounded-lg p-4 text-xs text-neutral-400 leading-relaxed mb-6" style="border-color:#14532d66;">
+                All <span class="text-white">4 dependencies</span> are resolved. Staffing is unlocked — you can publish roles now.
+            </div>
+
+            <div class="text-[11px] uppercase tracking-wider text-neutral-500 mb-3">Dependency chain</div>
+
+            <!-- Step 1 -->
+            <div class="panel rounded-lg p-4 mb-3">
+                <div class="text-[11px] uppercase tracking-wider text-neutral-500 mb-3">Step 1 — Unlock manager</div>
+                <div class="space-y-4">
+                    <div class="flex gap-3">
+                        <div class="check-green w-5 h-5 rounded-full flex items-center justify-center text-[11px] shrink-0 mt-0.5">✓</div>
+                        <div class="flex-1">
+                            <div class="text-sm text-white">Lead submitted</div>
+                            <div class="text-xs text-neutral-500">Mission created and in pipeline</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="check-green w-5 h-5 rounded-full flex items-center justify-center text-[11px] shrink-0 mt-0.5">✓</div>
+                        <div class="flex-1">
+                            <div class="text-sm text-white">Impact manager assigned</div>
+                            <div class="text-xs text-neutral-500">Kwame Asante</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="panel rounded-lg p-4 mb-3">
+                <div class="text-[11px] uppercase tracking-wider text-neutral-500 mb-3">Step 2 — Unlock staffing</div>
+                <div class="space-y-4">
+                    <div class="flex gap-3">
+                        <div class="check-green w-5 h-5 rounded-full flex items-center justify-center text-[11px] shrink-0 mt-0.5">✓</div>
+                        <div class="flex-1">
+                            <div class="text-sm text-white">Scope finalised</div>
+                            <div class="text-xs text-neutral-500">3 roles generated from scope</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="check-green w-5 h-5 rounded-full flex items-center justify-center text-[11px] shrink-0 mt-0.5">✓</div>
+                        <div class="flex-1">
+                            <div class="text-sm text-white">Mission dates set</div>
+                            <div class="text-xs text-neutral-500">Apr 14 → Jun 30, 2026</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="panel rounded-lg p-4 mb-4">
+                <div class="text-[11px] uppercase tracking-wider text-neutral-500 mb-3">Step 3 — Unlock role publishing</div>
+                <div class="space-y-4">
+                    <div class="flex gap-3">
+                        <div class="check-green w-5 h-5 rounded-full flex items-center justify-center text-[11px] shrink-0 mt-0.5">✓</div>
+                        <div class="flex-1">
+                            <div class="text-sm text-white">Client payment on file</div>
+                            <div class="text-xs text-neutral-500">Invoice accepted · Net 30</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="check-green w-5 h-5 rounded-full flex items-center justify-center text-[11px] shrink-0 mt-0.5">✓</div>
+                        <div class="flex-1">
+                            <div class="text-sm text-white">Team payment configured</div>
+                            <div class="text-xs text-neutral-500">Linked to client payment</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ask Peralta AI -->
+            <div class="mt-auto">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="w-2 h-2 rounded-full border border-neutral-600"></span>
+                    <span class="text-xs text-neutral-500">Agribusiness Ghana 2026</span>
+                </div>
+                <div class="panel rounded-lg px-4 py-3 text-sm text-neutral-500">
+                    Ask Peralta AI anything…
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status bar -->
+    <div class="border-t hairline px-8 py-4 text-xs text-neutral-500 leading-relaxed">
+        <span class="text-neutral-400">State B — Ready to staff.</span>
+        Manager assigned. All dependencies resolved — dependency chain is fully green. Execution team section now shows the roles generated from scope, each with a Publish role action, plus a primary CTA to publish all roles at once.
+    </div>
+</section>
+
+</body>
+</html>
